@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🚀 Job Hunt HQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+/* ===== THEMES ===== */
+[data-theme="dark"] {
+  --bg: #0f0f13;
+  --surface: #18181f;
+  --surface2: #21212b;
+  --surface3: #2a2a37;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #f0f0f5;
+  --text2: #c0c0d0;
+  --muted: #8b8b9e;
+  --muted2: #5a5a6e;
+  --accent: #8b7ff5;
+  --accent2: #a99df7;
+  --accent-dim: rgba(139,127,245,0.15);
+  --accent-glow: rgba(139,127,245,0.3);
+  --teal: #3ecfb2; --teal-dim: rgba(62,207,178,0.12);
+  --amber: #f5c842; --amber-dim: rgba(245,200,66,0.12);
+  --coral: #ff6b6b; --coral-dim: rgba(255,107,107,0.12);
+  --green: #4ade80; --green-dim: rgba(74,222,128,0.12);
+  --blue: #60a5fa; --blue-dim: rgba(96,165,250,0.12);
+  --pink: #f472b6; --pink-dim: rgba(244,114,182,0.12);
+  --sidebar-bg: #18181f;
+  --card-bg: #18181f;
+  --input-bg: #21212b;
+  --table-hover: rgba(139,127,245,0.06);
+  --shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+[data-theme="light"] {
+  --bg: #f4f3ff;
+  --surface: #ffffff;
+  --surface2: #f8f7ff;
+  --surface3: #ede9fe;
+  --border: rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.14);
+  --text: #1e1b2e;
+  --text2: #3d3a52;
+  --muted: #6b6880;
+  --muted2: #9d9ab0;
+  --accent: #7c3aed;
+  --accent2: #9055f5;
+  --accent-dim: rgba(124,58,237,0.1);
+  --accent-glow: rgba(124,58,237,0.25);
+  --teal: #0d9488; --teal-dim: rgba(13,148,136,0.1);
+  --amber: #d97706; --amber-dim: rgba(217,119,6,0.1);
+  --coral: #dc2626; --coral-dim: rgba(220,38,38,0.1);
+  --green: #059669; --green-dim: rgba(5,150,105,0.1);
+  --blue: #2563eb; --blue-dim: rgba(37,99,235,0.1);
+  --pink: #db2777; --pink-dim: rgba(219,39,119,0.1);
+  --sidebar-bg: #ffffff;
+  --card-bg: #ffffff;
+  --input-bg: #f8f7ff;
+  --table-hover: rgba(124,58,237,0.04);
+  --shadow: 0 2px 12px rgba(124,58,237,0.08);
+}
+[data-theme="candy"] {
+  --bg: linear-gradient(135deg, #fce7f3 0%, #ede9fe 50%, #dbeafe 100%);
+  --surface: #ffffff;
+  --surface2: #fdf4ff;
+  --surface3: #fce7f3;
+  --border: rgba(219,39,119,0.12);
+  --border2: rgba(219,39,119,0.22);
+  --text: #1e1b2e;
+  --text2: #4a1942;
+  --muted: #9061a8;
+  --muted2: #c084d6;
+  --accent: #ec4899;
+  --accent2: #f472b6;
+  --accent-dim: rgba(236,72,153,0.12);
+  --accent-glow: rgba(236,72,153,0.3);
+  --teal: #0891b2; --teal-dim: rgba(8,145,178,0.1);
+  --amber: #f59e0b; --amber-dim: rgba(245,158,11,0.12);
+  --coral: #ef4444; --coral-dim: rgba(239,68,68,0.1);
+  --green: #10b981; --green-dim: rgba(16,185,129,0.1);
+  --blue: #6366f1; --blue-dim: rgba(99,102,241,0.1);
+  --pink: #a855f7; --pink-dim: rgba(168,85,247,0.12);
+  --sidebar-bg: #ffffff;
+  --card-bg: #ffffff;
+  --input-bg: #fdf4ff;
+  --table-hover: rgba(236,72,153,0.05);
+  --shadow: 0 4px 20px rgba(236,72,153,0.12);
+}
+[data-theme="ocean"] {
+  --bg: #0a1628;
+  --surface: #0f2040;
+  --surface2: #142850;
+  --surface3: #1a3260;
+  --border: rgba(96,165,250,0.12);
+  --border2: rgba(96,165,250,0.22);
+  --text: #e0f0ff;
+  --text2: #a0c8f0;
+  --muted: #6090c0;
+  --muted2: #3a6090;
+  --accent: #38bdf8;
+  --accent2: #7dd3fc;
+  --accent-dim: rgba(56,189,248,0.15);
+  --accent-glow: rgba(56,189,248,0.3);
+  --teal: #2dd4bf; --teal-dim: rgba(45,212,191,0.15);
+  --amber: #fbbf24; --amber-dim: rgba(251,191,36,0.12);
+  --coral: #f87171; --coral-dim: rgba(248,113,113,0.12);
+  --green: #34d399; --green-dim: rgba(52,211,153,0.12);
+  --blue: #818cf8; --blue-dim: rgba(129,140,248,0.12);
+  --pink: #f0abfc; --pink-dim: rgba(240,171,252,0.12);
+  --sidebar-bg: #0f2040;
+  --card-bg: #0f2040;
+  --input-bg: #142850;
+  --table-hover: rgba(56,189,248,0.06);
+  --shadow: 0 2px 16px rgba(0,0,0,0.5);
+}
+[data-theme="forest"] {
+  --bg: #0d1a0f;
+  --surface: #111f13;
+  --surface2: #172819;
+  --surface3: #1f3322;
+  --border: rgba(74,222,128,0.1);
+  --border2: rgba(74,222,128,0.18);
+  --text: #e8f5e9;
+  --text2: #a5d6a7;
+  --muted: #6aaa72;
+  --muted2: #3d7042;
+  --accent: #4ade80;
+  --accent2: #86efac;
+  --accent-dim: rgba(74,222,128,0.15);
+  --accent-glow: rgba(74,222,128,0.3);
+  --teal: #2dd4bf; --teal-dim: rgba(45,212,191,0.15);
+  --amber: #fbbf24; --amber-dim: rgba(251,191,36,0.12);
+  --coral: #f87171; --coral-dim: rgba(248,113,113,0.12);
+  --green: #86efac; --green-dim: rgba(134,239,172,0.15);
+  --blue: #7dd3fc; --blue-dim: rgba(125,211,252,0.12);
+  --pink: #f9a8d4; --pink-dim: rgba(249,168,212,0.12);
+  --sidebar-bg: #111f13;
+  --card-bg: #111f13;
+  --input-bg: #172819;
+  --table-hover: rgba(74,222,128,0.05);
+  --shadow: 0 2px 16px rgba(0,0,0,0.5);
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  min-height: 100vh;
+  line-height: 1.6;
+  transition: background 0.35s, color 0.35s;
+}
+
+/* ===== LAYOUT ===== */
+.app { display: flex; min-height: 100vh; }
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 230px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  padding: 22px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: fixed;
+  top: 0; bottom: 0; left: 0;
+  z-index: 20;
+  overflow-y: auto;
+  transition: background 0.35s;
+}
+.main {
+  margin-left: 230px;
+  flex: 1;
+  padding: 28px 30px;
+  max-width: 1100px;
+}
+
+/* Logo */
+.logo { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; padding: 0 4px; }
+.logo-icon {
+  width: 36px; height: 36px;
+  background: var(--accent);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.logo-text { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; color: var(--text); }
+
+/* Nav */
+.nav-section-label {
+  font-size: 10px; font-weight: 700; color: var(--muted2);
+  text-transform: uppercase; letter-spacing: 1px;
+  padding: 14px 10px 5px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 10px;
+  cursor: pointer; color: var(--muted);
+  font-size: 13px; font-weight: 500;
+  transition: all .18s; border: none; background: none; width: 100%; text-align: left;
+  position: relative;
+}
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active { background: var(--accent-dim); color: var(--accent); }
+.nav-icon { font-size: 16px; width: 20px; text-align: center; }
+.nav-badge {
+  margin-left: auto;
+  background: var(--coral); color: #fff;
+  font-size: 10px; font-weight: 700;
+  border-radius: 20px; padding: 1px 7px;
+  min-width: 20px; text-align: center;
+}
+
+/* Streak */
+.sidebar-bottom { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+.streak-widget {
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-glow);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+.streak-num { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1; }
+.streak-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* Theme switcher in sidebar */
+.theme-switcher { display: flex; flex-direction: column; gap: 6px; }
+.theme-label { font-size: 10px; font-weight: 700; color: var(--muted2); text-transform: uppercase; letter-spacing: 1px; }
+.theme-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.theme-pill {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid transparent; cursor: pointer;
+  transition: all .2s; outline: none;
+  position: relative;
+}
+.theme-pill:hover { transform: scale(1.15); }
+.theme-pill.active { border-color: var(--text); transform: scale(1.15); }
+.tp-dark { background: linear-gradient(135deg, #18181f, #8b7ff5); }
+.tp-light { background: linear-gradient(135deg, #f4f3ff, #7c3aed); }
+.tp-candy { background: linear-gradient(135deg, #fce7f3, #ec4899); }
+.tp-ocean { background: linear-gradient(135deg, #0a1628, #38bdf8); }
+.tp-forest { background: linear-gradient(135deg, #0d1a0f, #4ade80); }
+
+/* ===== MAIN CONTENT ===== */
+.section { display: none; animation: fadeUp .3s ease; }
+.section.active { display: block; }
+
+/* Page header */
+.page-header { margin-bottom: 24px; }
+.page-title { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; }
+.page-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+/* Motivational banner */
+.motive-banner {
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-glow);
+  border-radius: 14px;
+  padding: 14px 20px;
+  margin-bottom: 22px;
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer;
+  transition: all .2s;
+  position: relative;
+  overflow: hidden;
+}
+.motive-banner:hover { border-color: var(--accent); }
+.motive-banner::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  animation: shimmer 3.5s infinite;
+}
+.motive-icon { font-size: 24px; flex-shrink: 0; }
+.motive-quote { font-size: 13px; font-weight: 500; color: var(--text2); line-height: 1.5; }
+.motive-tap { font-size: 11px; color: var(--muted2); margin-top: 2px; }
+
+/* Stats grid */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+.stat-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 16px;
+  position: relative; overflow: hidden;
+  cursor: default;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: var(--shadow);
+}
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+.stat-accent { position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 14px 14px 0 0; }
+.stat-icon { font-size: 20px; margin-bottom: 6px; }
+.stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; line-height: 1; }
+.stat-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 500; }
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px; font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* Form */
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 4px; }
+.form-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+input[type=text], input[type=date], input[type=number], select, textarea {
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+input::placeholder { color: var(--muted2); }
+select option { background: var(--surface2); color: var(--text); }
+textarea { resize: vertical; min-height: 56px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 18px; border-radius: 10px; border: none;
+  cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px; font-weight: 700; transition: all .18s;
+}
+.btn-primary {
+  background: var(--accent); color: #fff;
+}
+.btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 4px 16px var(--accent-glow); }
+.btn-primary:active { transform: scale(.97); }
+.btn-ghost {
+  background: var(--surface2); color: var(--muted);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { color: var(--text); border-color: var(--border2); }
+.btn-sm { padding: 5px 12px; font-size: 12px; }
+.btn-teal { background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(62,207,178,0.25); }
+.btn-teal:hover { filter: brightness(1.1); }
+.btn-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245,200,66,0.22); }
+.btn-coral { background: var(--coral-dim); color: var(--coral); border: 1px solid rgba(255,107,107,0.22); }
+.btn-icon { padding: 6px 9px; }
+.delete-btn { background: none; border: none; cursor: pointer; font-size: 16px; opacity: .4; transition: all .2s; }
+.delete-btn:hover { opacity: 1; transform: scale(1.2); }
+
+/* Filter row */
+.filter-row { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; align-items: center; }
+.filter-btn {
+  padding: 5px 14px; border-radius: 20px;
+  border: 1px solid var(--border); background: transparent;
+  color: var(--muted); font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all .15s; font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.filter-btn:hover { border-color: var(--border2); color: var(--text); }
+.filter-btn.active { background: var(--accent-dim); border-color: var(--accent-glow); color: var(--accent); }
+.search-wrap { margin-left: auto; }
+.search-input {
+  padding: 6px 12px; border-radius: 10px;
+  background: var(--input-bg); border: 1px solid var(--border);
+  color: var(--text); font-size: 13px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  outline: none; width: 190px;
+}
+.search-input:focus { border-color: var(--accent); }
+.search-input::placeholder { color: var(--muted2); }
+
+/* Badges */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px;
+}
+.b-applied { background: var(--blue-dim); color: var(--blue); }
+.b-interview { background: var(--amber-dim); color: var(--amber); }
+.b-offered, .b-offer { background: var(--green-dim); color: var(--green); }
+.b-rejected { background: var(--coral-dim); color: var(--coral); }
+.b-ghosted { background: var(--surface3); color: var(--muted); }
+.b-sent { background: var(--surface3); color: var(--muted); }
+.b-accepted { background: var(--green-dim); color: var(--green); }
+.b-messaged { background: var(--accent-dim); color: var(--accent); }
+.b-replied { background: var(--teal-dim); color: var(--teal); }
+.b-followup { background: var(--amber-dim); color: var(--amber); }
+.b-done { background: var(--surface3); color: var(--muted2); }
+.b-linkedin { background: var(--blue-dim); color: var(--blue); }
+.b-naukri { background: var(--pink-dim); color: var(--pink); }
+.b-referral { background: var(--green-dim); color: var(--green); }
+.b-unstop { background: var(--amber-dim); color: var(--amber); }
+.b-source { background: var(--surface3); color: var(--muted); }
+
+/* Status select */
+.status-select {
+  background: var(--surface2); border: 1px solid var(--border); color: var(--text);
+  font-size: 12px; padding: 5px 9px; border-radius: 8px;
+  cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; outline: none;
+}
+.status-select:focus { border-color: var(--accent); }
+
+/* ===== TABLE ===== */
+.table-wrap { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 6px 0; overflow-x: auto; box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  text-align: left; padding: 10px 16px;
+  color: var(--muted); font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .6px;
+  border-bottom: 1px solid var(--border);
+}
+tbody td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr { transition: background .15s; }
+tbody tr:hover td { background: var(--table-hover); }
+.td-company { font-weight: 700; }
+.td-role { color: var(--text2); }
+
+/* ===== JOB ITEM (alternative card view) ===== */
+.job-list { display: flex; flex-direction: column; gap: 8px; }
+.job-item {
+  background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 18px; display: flex; align-items: center; gap: 14px;
+  transition: border-color .2s, background .2s, transform .15s;
+  box-shadow: var(--shadow);
+}
+.job-item:hover { border-color: var(--border2); transform: translateX(3px); }
+.job-logo {
+  width: 38px; height: 38px; border-radius: 10px; background: var(--accent-dim);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700;
+  color: var(--accent); flex-shrink: 0;
+}
+.job-info { flex: 1; min-width: 0; }
+.job-company { font-weight: 700; font-size: 14px; }
+.job-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.job-meta { display: flex; align-items: center; gap: 10px; margin-top: 4px; font-size: 11px; color: var(--muted2); }
+.job-note { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.job-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+/* ===== CONNECTIONS ===== */
+.conn-card {
+  background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 18px; margin-bottom: 8px;
+  transition: border-color .2s, transform .15s;
+  box-shadow: var(--shadow);
+}
+.conn-card:hover { transform: translateX(3px); border-color: var(--border2); }
+.conn-card.due { border-color: rgba(245,200,66,0.4); background: rgba(245,200,66,0.03); }
+.conn-card.overdue { border-color: rgba(255,107,107,0.4); background: rgba(255,107,107,0.03); }
+.conn-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.conn-avatar {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--accent-dim);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: var(--accent); flex-shrink: 0;
+}
+.conn-name { font-weight: 700; font-size: 14px; }
+.conn-role-lbl { font-size: 12px; color: var(--muted); }
+.conn-note-box { font-size: 12px; color: var(--muted); background: var(--surface2); padding: 6px 10px; border-radius: 8px; margin-bottom: 8px; }
+.conn-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.conn-status-btns { display: flex; gap: 4px; flex-wrap: wrap; }
+.csb {
+  padding: 4px 12px; border-radius: 20px; border: 1px solid var(--border);
+  background: transparent; font-size: 12px; font-weight: 600; cursor: pointer;
+  color: var(--muted); font-family: 'Plus Jakarta Sans', sans-serif; transition: all .15s;
+}
+.csb:hover { border-color: var(--accent); color: var(--accent); }
+.csb.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.reminder-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 700;
+  margin-left: auto;
+}
+.rp-warn { background: var(--amber-dim); color: var(--amber); }
+.rp-urgent { background: var(--coral-dim); color: var(--coral); }
+
+/* ===== GOALS ===== */
+.goals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.goal-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow); }
+.goal-card-title { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: var(--accent); margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+.week-lbl { font-size: 11px; color: var(--muted); font-weight: 400; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+.goal-item { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.goal-item:last-child { border-bottom: none; }
+.goal-emoji { font-size: 20px; flex-shrink: 0; }
+.goal-info { flex: 1; }
+.goal-title { font-weight: 600; font-size: 13px; }
+.goal-sub { color: var(--muted); font-size: 11px; margin-top: 2px; }
+.progress-bar { width: 100%; height: 6px; background: var(--surface3); border-radius: 20px; margin-top: 6px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 20px; transition: width .5s cubic-bezier(.4,0,.2,1); }
+.pf-accent { background: var(--accent); }
+.pf-green { background: var(--green); }
+.pf-blue { background: var(--blue); }
+.pf-amber { background: var(--amber); }
+.pf-pink { background: var(--pink); }
+.goal-pct { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: var(--accent); min-width: 42px; text-align: right; }
+
+.goal-edit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--border2); }
+.goal-edit-item label { font-size: 11px; color: var(--muted); display: block; margin-bottom: 4px; font-weight: 600; }
+
+/* ===== REMINDERS ===== */
+.reminder-item {
+  background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 18px; margin-bottom: 8px; display: flex; gap: 14px; align-items: flex-start;
+  box-shadow: var(--shadow); transition: border-color .2s;
+}
+.reminder-item.priority-high { border-left: 4px solid var(--coral); }
+.reminder-item.priority-medium { border-left: 4px solid var(--amber); }
+.reminder-item.priority-low { border-left: 4px solid var(--green); }
+.reminder-item.done-item { opacity: .5; }
+.rem-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.rem-body { flex: 1; }
+.rem-who { font-weight: 700; font-size: 14px; }
+.rem-about { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.rem-date { font-size: 11px; color: var(--muted2); margin-top: 3px; display: flex; align-items: center; gap: 5px; }
+.rem-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.overdue-tag { color: var(--coral); font-weight: 700; font-size: 11px; }
+
+/* ===== TEMPLATES ===== */
+.tmpl-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; margin-bottom: 12px; box-shadow: var(--shadow); }
+.tmpl-num { font-size: 10px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 6px; }
+.tmpl-title { font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+.tmpl-body {
+  background: var(--surface2); border-radius: 10px; padding: 12px 14px;
+  font-size: 13px; color: var(--muted); line-height: 1.75; white-space: pre-wrap;
+  border-left: 3px solid var(--accent);
+}
+.tmpl-footer { display: flex; gap: 8px; margin-top: 12px; }
+
+/* ===== KANBAN ===== */
+.kanban { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.kanban-col { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.kanban-col-head { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+.kanban-count { background: var(--surface3); color: var(--muted); font-size: 11px; padding: 1px 8px; border-radius: 20px; }
+.kanban-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px; margin-bottom: 6px; }
+.kanban-co { font-size: 13px; font-weight: 700; }
+.kanban-role { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ===== ACTION PLAN ===== */
+.plan-item { display: flex; gap: 14px; padding: 14px; background: var(--surface2); border-radius: 12px; margin-bottom: 10px; }
+.plan-week { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; min-width: 60px; padding-top: 2px; }
+.plan-body .plan-title { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+.plan-task { font-size: 12px; color: var(--muted); display: flex; gap: 7px; margin-bottom: 4px; }
+.plan-arrow { flex-shrink: 0; }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed; bottom: 28px; right: 28px;
+  background: var(--accent); color: #fff;
+  border-radius: 12px; padding: 12px 20px;
+  font-weight: 700; font-size: 13px;
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 6px 24px var(--accent-glow);
+  z-index: 9999; pointer-events: none;
+  animation: toastIn .3s ease, toastOut .3s ease 2.5s forwards;
+}
+
+/* ===== CONFETTI ===== */
+.confetti-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; overflow: hidden; }
+.confetti-piece { position: absolute; top: -10px; border-radius: 2px; animation: confettiFall linear forwards; }
+
+/* ===== EMPTY ===== */
+.empty { text-align: center; padding: 44px 20px; color: var(--muted); }
+.empty-icon { font-size: 40px; margin-bottom: 12px; }
+.empty-text { font-size: 14px; font-weight: 600; }
+.empty-sub { font-size: 12px; color: var(--muted2); margin-top: 5px; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes shimmer { 0% { left: -100%; } 100% { left: 200%; } }
+@keyframes toastIn { from { opacity: 0; transform: translateY(16px) scale(.95); } to { opacity: 1; transform: none; } }
+@keyframes toastOut { to { opacity: 0; transform: translateY(16px) scale(.95); } }
+@keyframes confettiFall { 0% { top: -10px; opacity: 1; transform: rotateZ(0deg) rotateX(0deg); } 100% { top: 105vh; opacity: 0; transform: rotateZ(800deg) rotateX(360deg); } }
+@keyframes rowIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+.anim-in { animation: rowIn .25s ease; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 10px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .sidebar { width: 60px; padding: 14px 8px; }
+  .logo-text, .nav-section-label, .nav-item span:not(.nav-icon), .nav-badge, .streak-lbl, .streak-num + *, .theme-label { display: none; }
+  .logo-icon { margin: 0 auto; }
+  .logo { justify-content: center; }
+  .nav-item { justify-content: center; padding: 10px 0; }
+  .main { margin-left: 60px; padding: 20px 16px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .goals-grid { grid-template-columns: 1fr; }
+  .kanban { grid-template-columns: 1fr; }
+  .theme-pills { flex-direction: column; }
+  .sidebar-bottom { align-items: center; }
+}
+@media (max-width: 600px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .form-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">🚀</div>
+    <span class="logo-text">Job Hunt HQ</span>
+  </div>
+
+  <span class="nav-section-label">Track</span>
+  <button class="nav-item active" onclick="goTo('dashboard',this)"><span class="nav-icon">📊</span><span>Dashboard</span></button>
+  <button class="nav-item" onclick="goTo('applications',this)"><span class="nav-icon">💼</span><span>Applications</span></button>
+  <button class="nav-item" onclick="goTo('connections',this)"><span class="nav-icon">🤝</span><span>Connections</span><span class="nav-badge" id="nb-conn" style="display:none"></span></button>
+
+  <span class="nav-section-label">Manage</span>
+  <button class="nav-item" onclick="goTo('reminders',this)"><span class="nav-icon">⏰</span><span>Follow-Ups</span><span class="nav-badge" id="nb-rem" style="display:none"></span></button>
+  <button class="nav-item" onclick="goTo('goals',this)"><span class="nav-icon">🏆</span><span>Weekly Goals</span></button>
+  <button class="nav-item" onclick="goTo('templates',this)"><span class="nav-icon">✉️</span><span>Templates</span></button>
+
+  <div class="sidebar-bottom">
+    <div class="streak-widget">
+      <div class="streak-num" id="streak-num">0</div>
+      <div class="streak-lbl">day streak 🔥</div>
+    </div>
+    <div class="theme-switcher">
+      <div class="theme-label">Theme</div>
+      <div class="theme-pills">
+        <button class="theme-pill tp-dark active" title="Dark" onclick="setTheme('dark',this)"></button>
+        <button class="theme-pill tp-light" title="Light" onclick="setTheme('light',this)"></button>
+        <button class="theme-pill tp-candy" title="Candy" onclick="setTheme('candy',this)"></button>
+        <button class="theme-pill tp-ocean" title="Ocean" onclick="setTheme('ocean',this)"></button>
+        <button class="theme-pill tp-forest" title="Forest" onclick="setTheme('forest',this)"></button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ===== MAIN ===== -->
+<main class="main">
+
+<!-- ======== DASHBOARD ======== -->
+<div id="sec-dashboard" class="section active">
+  <div class="page-header">
+    <div class="page-title">Dashboard 📊</div>
+    <div class="page-sub" id="dash-date"></div>
+  </div>
+
+  <div class="motive-banner" onclick="cycleQuote()">
+    <span class="motive-icon">💡</span>
+    <div>
+      <div class="motive-quote" id="quote-text">Click for a new quote!</div>
+      <div class="motive-tap">Tap for motivation ✨</div>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-accent" style="background:var(--blue)"></div><div class="stat-icon">📄</div><div class="stat-num" id="ds-total" style="color:var(--blue)">0</div><div class="stat-lbl">Total Applied</div></div>
+    <div class="stat-card"><div class="stat-accent" style="background:var(--amber)"></div><div class="stat-icon">🎤</div><div class="stat-num" id="ds-interviews" style="color:var(--amber)">0</div><div class="stat-lbl">Interviews</div></div>
+    <div class="stat-card"><div class="stat-accent" style="background:var(--green)"></div><div class="stat-icon">🎉</div><div class="stat-num" id="ds-offers" style="color:var(--green)">0</div><div class="stat-lbl">Offers</div></div>
+    <div class="stat-card"><div class="stat-accent" style="background:var(--accent)"></div><div class="stat-icon">📊</div><div class="stat-num" id="ds-rate" style="color:var(--accent)">0%</div><div class="stat-lbl">Response Rate</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📌 Pipeline</div>
+    <div class="kanban" id="dash-kanban"></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="card-title">📅 This week</div>
+    <div id="dash-week"></div>
+  </div>
+</div>
+
+<!-- ======== APPLICATIONS ======== -->
+<div id="sec-applications" class="section">
+  <div class="page-header">
+    <div class="page-title">Applications 💼</div>
+    <div class="page-sub">Log every job you apply to — all in one place</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">➕ Add application</div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Company</label><input id="app-company" type="text" placeholder="e.g. Google, Swiggy" /></div>
+      <div class="form-group"><label class="form-label">Role</label><input id="app-role" type="text" placeholder="e.g. Data Analyst" /></div>
+      <div class="form-group"><label class="form-label">Applied via</label>
+        <select id="app-source">
+          <option>LinkedIn</option><option>Naukri</option><option>Unstop</option>
+          <option>Company Website</option><option>Referral</option><option>Internshala</option>
+          <option>Wellfound</option><option>Indeed</option><option>Glassdoor</option><option>AngelList</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Date</label><input id="app-date" type="date" /></div>
+      <div class="form-group"><label class="form-label">Status</label>
+        <select id="app-status">
+          <option>Applied</option><option>Interview</option><option>Offered</option><option>Rejected</option><option>Ghosted</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Notes</label><input id="app-note" type="text" placeholder="Salary, JD link, notes..." /></div>
+    </div>
+    <button class="btn btn-primary" onclick="addApp()">✨ Add Application</button>
+  </div>
+
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="setAppFilter('All',this)">All</button>
+    <button class="filter-btn" onclick="setAppFilter('Applied',this)">Applied</button>
+    <button class="filter-btn" onclick="setAppFilter('Interview',this)">Interview</button>
+    <button class="filter-btn" onclick="setAppFilter('Offered',this)">Offered</button>
+    <button class="filter-btn" onclick="setAppFilter('Rejected',this)">Rejected</button>
+    <button class="filter-btn" onclick="setAppFilter('Ghosted',this)">Ghosted</button>
+    <div class="search-wrap"><input class="search-input" id="app-search" placeholder="🔍 Search..." oninput="renderApps()" /></div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Company</th><th>Role</th><th>Source</th><th>Date</th><th>Status</th><th>Notes</th><th></th></tr></thead>
+      <tbody id="app-tbody"></tbody>
+    </table>
+    <div class="empty" id="app-empty" style="display:none">
+      <div class="empty-icon">📭</div>
+      <div class="empty-text">No applications yet</div>
+      <div class="empty-sub">Add your first one above and get the ball rolling!</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== CONNECTIONS ======== -->
+<div id="sec-connections" class="section">
+  <div class="page-header">
+    <div class="page-title">Connections 🤝</div>
+    <div class="page-sub">Track every referral request and follow-up</div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-accent" style="background:var(--muted)"></div><div class="stat-icon">📤</div><div class="stat-num" id="cs-sent" style="color:var(--muted)">0</div><div class="stat-lbl">Sent</div></div>
+    <div class="stat-card"><div class="stat-accent" style="background:var(--green)"></div><div class="stat-icon">✅</div><div class="stat-num" id="cs-acc" style="color:var(--green)">0</div><div class="stat-lbl">Accepted</div></div>
+    <div class="stat-card"><div class="stat-accent" style="background:var(--accent)"></div><div class="stat-icon">💬</div><div class="stat-num" id="cs-msg" style="color:var(--accent)">0</div><div class="stat-lbl">Messaged</div></div>
+    <div class="stat-card"><div class="stat-accent" style="background:var(--teal)"></div><div class="stat-icon">↩️</div><div class="stat-num" id="cs-rep" style="color:var(--teal)">0</div><div class="stat-lbl">Replied</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">➕ Add connection</div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Name</label><input id="cn-name" type="text" placeholder="Person's name" /></div>
+      <div class="form-group"><label class="form-label">Role / Company</label><input id="cn-role" type="text" placeholder="e.g. DS @ Amazon" /></div>
+      <div class="form-group"><label class="form-label">Type</label>
+        <select id="cn-type">
+          <option>Recruiter</option><option>Hiring Manager</option><option>Employee (Referral)</option><option>Alumni</option><option>Data Professional</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Status</label>
+        <select id="cn-status">
+          <option value="Request sent">Request sent</option><option value="Accepted">Accepted</option>
+          <option value="Messaged">Messaged</option><option value="Replied">Replied</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">LinkedIn URL</label><input id="cn-url" type="text" placeholder="linkedin.com/in/..." /></div>
+      <div class="form-group"><label class="form-label">Note</label><input id="cn-note" type="text" placeholder="e.g. Saw their ML post" /></div>
+    </div>
+    <button class="btn btn-primary" onclick="addConn()">🤝 Add Connection</button>
+  </div>
+
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="setConnFilter('All',this)">All</button>
+    <button class="filter-btn" onclick="setConnFilter('Request sent',this)">Sent</button>
+    <button class="filter-btn" onclick="setConnFilter('Accepted',this)">Accepted</button>
+    <button class="filter-btn" onclick="setConnFilter('Messaged',this)">Messaged</button>
+    <button class="filter-btn" onclick="setConnFilter('Replied',this)">Replied</button>
+  </div>
+
+  <div id="conn-list"></div>
+  <div class="empty" id="conn-empty" style="display:none">
+    <div class="empty-icon">🔗</div>
+    <div class="empty-text">No connections yet</div>
+    <div class="empty-sub">Start networking — add the first person you've reached out to</div>
+  </div>
+</div>
+
+<!-- ======== REMINDERS / FOLLOW-UPS ======== -->
+<div id="sec-reminders" class="section">
+  <div class="page-header">
+    <div class="page-title">Follow-Ups ⏰</div>
+    <div class="page-sub">Scheduled reminders and auto-detected follow-ups</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">➕ Add reminder</div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Who</label><input id="rem-who" type="text" placeholder="Person / company" /></div>
+      <div class="form-group"><label class="form-label">About</label><input id="rem-about" type="text" placeholder="e.g. referral at Google" /></div>
+      <div class="form-group"><label class="form-label">Date</label><input id="rem-date" type="date" /></div>
+      <div class="form-group"><label class="form-label">Priority</label>
+        <select id="rem-priority">
+          <option value="high">🔴 High</option><option value="medium" selected>🟡 Medium</option><option value="low">🟢 Low</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="addReminder()">⏰ Add Reminder</button>
+  </div>
+
+  <div id="rem-list"></div>
+  <div class="empty" id="rem-empty" style="display:none">
+    <div class="empty-icon">✅</div>
+    <div class="empty-text">All clear! No pending reminders</div>
+    <div class="empty-sub">Add reminders or check your connections tab for auto-detected follow-ups</div>
+  </div>
+</div>
+
+<!-- ======== GOALS ======== -->
+<div id="sec-goals" class="section">
+  <div class="page-header">
+    <div class="page-title">Weekly Goals 🏆</div>
+    <div class="page-sub">Set targets, track progress, crush it every week</div>
+  </div>
+
+  <div class="goals-grid">
+    <div class="goal-card">
+      <div class="goal-card-title">🎯 Set targets <span class="week-lbl" id="week-range"></span></div>
+      <div class="goal-edit-grid">
+        <div class="goal-edit-item"><label>📄 Applications</label><input id="g-apps" type="number" value="25" min="1" onchange="saveGoals()" /></div>
+        <div class="goal-edit-item"><label>🤝 Connections</label><input id="g-conns" type="number" value="15" min="1" onchange="saveGoals()" /></div>
+        <div class="goal-edit-item"><label>💬 Follow-ups</label><input id="g-followups" type="number" value="5" min="1" onchange="saveGoals()" /></div>
+        <div class="goal-edit-item"><label>🎤 Interviews</label><input id="g-interviews" type="number" value="3" min="1" onchange="saveGoals()" /></div>
+        <div class="goal-edit-item"><label>📝 Resume edits</label><input id="g-resume" type="number" value="2" min="1" onchange="saveGoals()" /></div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="saveGoals();showToast('✅ Goals saved!')">Save targets</button>
+    </div>
+
+    <div class="goal-card">
+      <div class="goal-card-title">📈 Progress</div>
+      <div id="goals-progress"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-title">🗓️ 4-Week Action Plan</div>
+    <div id="action-plan"></div>
+  </div>
+</div>
+
+<!-- ======== TEMPLATES ======== -->
+<div id="sec-templates" class="section">
+  <div class="page-header">
+    <div class="page-title">Templates ✉️</div>
+    <div class="page-sub">Copy-paste LinkedIn messages for every stage</div>
+  </div>
+  <div id="tmpl-list"></div>
+</div>
+
+</main>
+</div>
+
+<!-- Confetti container -->
+<div class="confetti-wrap" id="confetti-wrap"></div>
+
+<script>
+// ===== STATE =====
+let apps = [], conns = [], reminders = [], goals = {apps:25,conns:15,followups:5,interviews:3,resume:2};
+let streak = 0, lastDay = '';
+let appFilter = 'All', connFilter = 'All';
+let quoteIdx = 0;
+
+const QUOTES = [
+  "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+  "The only way to do great work is to love what you do. – Steve Jobs",
+  "Believe you can and you're halfway there. – Theodore Roosevelt",
+  "Every rejection is a redirection to something better. Keep going!",
+  "Opportunities don't happen. You create them. – Chris Grosser",
+  "Your next job is just one application away. Keep pushing!",
+  "Hard work beats talent when talent doesn't work hard.",
+  "Diamonds are made under pressure. You've got this!",
+  "After every storm, there's a rainbow. Keep applying!",
+  "The secret of getting ahead is getting started. – Mark Twain",
+];
+
+const TEMPLATES = [
+  { tag:'After connection accepted', title:'Intro message (they just accepted)', msg: n=>`Hi ${n}, thanks for connecting! I noticed you work in the data/ML space — I'm a recent graduate actively looking for Data Analyst / ML Engineer roles. I'd love to learn from your experience. Would you be open to a quick 10-min chat sometime this week?` },
+  { tag:'No reply after 2 days', title:'Follow-up (2–3 days, no reply)', msg: n=>`Hi ${n}, just gently following up on my earlier message! Totally understand you're busy. Even a quick tip for a fresher trying to break into data roles would mean a lot. No pressure at all!` },
+  { tag:'Asking about openings', title:'Ask about job openings', msg: n=>`Hi ${n}, hope you're doing well! I'm a fresher with hands-on experience in Python, SQL, and ML — actively looking for Data Analyst or ML Engineer roles. Is your team hiring, or do you know of any openings worth exploring? Happy to share my resume!` },
+  { tag:'After they reply', title:'Thank them for replying', msg: n=>`Thank you so much for your response, ${n}! That's genuinely helpful. I'll definitely follow up on your suggestion. If it's alright, I may reach back out after applying — I really appreciate your time!` },
+  { tag:'Cold outreach to recruiter', title:'Cold DM to a recruiter', msg: n=>`Hi ${n}, I came across your profile and noticed you recruit for tech / data roles. I'm a fresher skilled in Python, SQL, machine learning, and data visualisation, currently actively job searching. Would you be open to connecting? I'd love to learn about openings that might be a fit.` },
+];
+
+// ===== PERSISTENCE =====
+function loadData() {
+  try { apps = JSON.parse(localStorage.getItem('jhq2_apps')||'[]'); } catch(e){}
+  try { conns = JSON.parse(localStorage.getItem('jhq2_conns')||'[]'); } catch(e){}
+  try { reminders = JSON.parse(localStorage.getItem('jhq2_rems')||'[]'); } catch(e){}
+  try { goals = {...goals, ...JSON.parse(localStorage.getItem('jhq2_goals')||'{}')}; } catch(e){}
+  try { const s=JSON.parse(localStorage.getItem('jhq2_streak')||'{}'); streak=s.count||0; lastDay=s.lastDay||''; } catch(e){}
+  try { const t=localStorage.getItem('jhq2_theme'); if(t) applyTheme(t,false); } catch(e){}
+}
+const saveA = () => localStorage.setItem('jhq2_apps', JSON.stringify(apps));
+const saveC = () => localStorage.setItem('jhq2_conns', JSON.stringify(conns));
+const saveR = () => localStorage.setItem('jhq2_rems', JSON.stringify(reminders));
+function saveGoals() {
+  goals.apps = parseInt(document.getElementById('g-apps').value)||25;
+  goals.conns = parseInt(document.getElementById('g-conns').value)||15;
+  goals.followups = parseInt(document.getElementById('g-followups').value)||5;
+  goals.interviews = parseInt(document.getElementById('g-interviews').value)||3;
+  goals.resume = parseInt(document.getElementById('g-resume').value)||2;
+  localStorage.setItem('jhq2_goals', JSON.stringify(goals));
+  renderGoals();
+}
+
+// ===== HELPERS =====
+const initials = name => (name||'?').split(' ').map(w=>w[0]||'').join('').toUpperCase().slice(0,2)||'?';
+const daysAgo = ts => Math.floor((Date.now()-ts)/864e5);
+const todayStr = () => new Date().toISOString().slice(0,10);
+const weekStart = () => { const d=new Date(); d.setDate(d.getDate()-d.getDay()+1); d.setHours(0,0,0,0); return d; };
+const isThisWeek = ts => new Date(ts) >= weekStart();
+const fmtDate = d => d ? new Date(d+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}) : '–';
+const sourceClass = s => { const m={LinkedIn:'b-linkedin',Naukri:'b-naukri',Referral:'b-referral',Unstop:'b-unstop'}; return m[s]||'b-source'; };
+const statusClass = s => ({Applied:'b-applied',Interview:'b-interview',Offered:'b-offered',Rejected:'b-rejected',Ghosted:'b-ghosted',Accepted:'b-accepted',Messaged:'b-messaged',Replied:'b-replied','Follow-up':'b-followup','Request sent':'b-sent',Done:'b-done'}[s]||'b-applied');
+
+function needsFollowUp(c) {
+  if(c.status==='Accepted') return {type:'warn',msg:'Accepted — send intro message now!'};
+  if(c.status==='Messaged'){ const d=daysAgo(c.msgTs||c.ts); if(d>=3) return {type:'urgent',msg:`No reply in ${d} days — follow up!`}; if(d>=2) return {type:'warn',msg:'2 days since message — consider following up'}; }
+  if(c.status==='Follow-up') return {type:'urgent',msg:'Needs a follow-up message'};
+  return null;
+}
+
+// ===== NAVIGATION =====
+function goTo(sec, btn) {
+  document.querySelectorAll('.section').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  document.getElementById('sec-'+sec).classList.add('active');
+  if(btn) btn.classList.add('active');
+  const renders = {dashboard:renderDashboard, applications:renderApps, connections:renderConns, reminders:renderRems, goals:()=>{renderGoals();renderActionPlan();}, templates:renderTemplates};
+  if(renders[sec]) renders[sec]();
+}
+
+// ===== THEME =====
+function setTheme(t, btn) {
+  applyTheme(t, true);
+  document.querySelectorAll('.theme-pill').forEach(p=>p.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  localStorage.setItem('jhq2_theme',t);
+}
+function applyTheme(t, animate) {
+  document.documentElement.setAttribute('data-theme', t);
+  if(animate) {
+    document.body.style.transition='background .35s, color .35s';
+    setTimeout(()=>document.body.style.transition='',400);
+  }
+  document.querySelectorAll('.theme-pill').forEach(p=>{ if(p.classList.contains('tp-'+t)) p.classList.add('active'); else p.classList.remove('active'); });
+}
+
+// ===== STREAK =====
+function updateStreak() {
+  const today = todayStr();
+  const yesterday = new Date(Date.now()-864e5).toISOString().slice(0,10);
+  if(lastDay===today) { /* already counted */ }
+  else if(lastDay===yesterday) { streak++; lastDay=today; }
+  else { streak=1; lastDay=today; }
+  localStorage.setItem('jhq2_streak',JSON.stringify({count:streak,lastDay}));
+  document.getElementById('streak-num').textContent = streak;
+}
+
+// ===== QUOTES =====
+function cycleQuote() {
+  quoteIdx = (quoteIdx+1) % QUOTES.length;
+  document.getElementById('quote-text').textContent = '"' + QUOTES[quoteIdx] + '"';
+}
+
+// ===== TOAST =====
+let toastTimer;
+function showToast(msg) {
+  document.querySelectorAll('.toast').forEach(t=>t.remove());
+  const t=document.createElement('div'); t.className='toast'; t.textContent=msg;
+  document.body.appendChild(t);
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.remove(), 3000);
+}
+
+// ===== CONFETTI =====
+function launchConfetti() {
+  const wrap=document.getElementById('confetti-wrap');
+  const colors=['#7c3aed','#ec4899','#f59e0b','#10b981','#3b82f6','#ef4444','#06b6d4','#a855f7'];
+  for(let i=0;i<50;i++) {
+    const p=document.createElement('div');
+    p.className='confetti-piece';
+    p.style.cssText=`left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};width:${Math.random()*8+5}px;height:${Math.random()*8+5}px;border-radius:${Math.random()>.5?'50%':'3px'};animation-duration:${Math.random()*2+2}s;animation-delay:${Math.random()*.5}s;`;
+    wrap.appendChild(p);
+    setTimeout(()=>p.remove(),4000);
+  }
+}
+
+// ===== APPLICATIONS =====
+function addApp() {
+  const co=document.getElementById('app-company').value.trim();
+  const ro=document.getElementById('app-role').value.trim();
+  if(!co||!ro){showToast('⚠️ Enter company and role!');return;}
+  const st=document.getElementById('app-status').value;
+  apps.unshift({id:Date.now(),company:co,role:ro,source:document.getElementById('app-source').value,date:document.getElementById('app-date').value||todayStr(),status:st,note:document.getElementById('app-note').value.trim(),ts:Date.now()});
+  saveA(); renderApps(); renderDashboard(); updateBadges();
+  document.getElementById('app-company').value=''; document.getElementById('app-role').value=''; document.getElementById('app-note').value='';
+  showToast('🎉 Application added! Keep going!');
+  if(st==='Interview'||st==='Offered') launchConfetti();
+}
+
+function changeAppStatus(id,s) {
+  const a=apps.find(x=>x.id===id); if(!a)return;
+  a.status=s; saveA(); renderApps(); renderDashboard();
+  if(s==='Interview'){showToast('🎤 Interview scheduled! Amazing!');launchConfetti();}
+  else if(s==='Offered'){showToast('🎉🎉 OFFER RECEIVED! CONGRATS!!!');launchConfetti();launchConfetti();}
+  else showToast('Status updated');
+}
+
+function deleteApp(id) {
+  if(!confirm('Remove this application?'))return;
+  apps=apps.filter(x=>x.id!==id); saveA(); renderApps(); renderDashboard(); updateBadges();
+  showToast('🗑️ Removed');
+}
+
+function setAppFilter(f,btn) {
+  appFilter=f;
+  document.querySelectorAll('#sec-applications .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderApps();
+}
+
+function renderApps() {
+  const search=(document.getElementById('app-search')||{}).value?.toLowerCase()||'';
+  let list=apps.filter(a=>(appFilter==='All'||a.status===appFilter)&&(!search||a.company.toLowerCase().includes(search)||a.role.toLowerCase().includes(search)));
+  const tbody=document.getElementById('app-tbody');
+  const empty=document.getElementById('app-empty');
+  if(!list.length){tbody.innerHTML=''; empty.style.display='block'; return;}
+  empty.style.display='none';
+  tbody.innerHTML=list.map(a=>`
+    <tr class="anim-in">
+      <td class="td-company">${a.company}</td>
+      <td class="td-role">${a.role}</td>
+      <td><span class="badge ${sourceClass(a.source)}">${a.source}</span></td>
+      <td style="color:var(--muted);font-size:12px">${fmtDate(a.date)}</td>
+      <td>
+        <select class="status-select" onchange="changeAppStatus(${a.id},this.value)">
+          ${['Applied','Interview','Offered','Rejected','Ghosted'].map(s=>`<option value="${s}"${s===a.status?' selected':''}>${s}</option>`).join('')}
+        </select>
+      </td>
+      <td style="font-size:12px;color:var(--muted);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.note||'—'}</td>
+      <td><button class="delete-btn" onclick="deleteApp(${a.id})">🗑️</button></td>
+    </tr>`).join('');
+}
+
+// ===== CONNECTIONS =====
+function addConn() {
+  const name=document.getElementById('cn-name').value.trim();
+  if(!name){showToast('⚠️ Enter a name!');return;}
+  const st=document.getElementById('cn-status').value;
+  conns.unshift({id:Date.now(),name,role:document.getElementById('cn-role').value.trim(),type:document.getElementById('cn-type').value,status:st,note:document.getElementById('cn-note').value.trim(),url:document.getElementById('cn-url').value.trim(),ts:Date.now(),msgTs:st==='Messaged'?Date.now():null});
+  saveC(); renderConns(); renderDashboard(); updateBadges();
+  document.getElementById('cn-name').value=''; document.getElementById('cn-role').value=''; document.getElementById('cn-note').value=''; document.getElementById('cn-url').value='';
+  showToast('🤝 Connection added! Networking is key!');
+}
+
+function updateConnStatus(id,s,fromCopy) {
+  const c=conns.find(x=>x.id===id); if(!c)return;
+  c.status=s; if(s==='Messaged') c.msgTs=Date.now();
+  saveC(); renderConns(); renderRems(); updateBadges(); renderDashboard();
+  if(!fromCopy) { if(s==='Replied'){showToast('🎉 They replied! Great progress!');launchConfetti();} else showToast('Status updated'); }
+}
+
+function deleteConn(id) {
+  if(!confirm('Remove this connection?'))return;
+  conns=conns.filter(x=>x.id!==id); saveC(); renderConns(); renderDashboard(); updateBadges(); showToast('🗑️ Removed');
+}
+
+function copyAndMark(id,tmplIdx) {
+  const c=conns.find(x=>x.id===id); if(!c)return;
+  const firstName=c.name.split(' ')[0];
+  navigator.clipboard.writeText(TEMPLATES[tmplIdx].msg(firstName)).catch(()=>{});
+  updateConnStatus(id, tmplIdx===0?'Messaged':'Follow-up', true);
+  showToast('📋 Copied! Paste into LinkedIn');
+}
+
+function snoozeConn(id) {
+  const c=conns.find(x=>x.id===id); if(!c)return;
+  c.msgTs=Date.now(); c.status='Messaged'; saveC(); renderConns(); renderRems(); updateBadges();
+  showToast('😴 Snoozed for 1 day');
+}
+
+function setConnFilter(f,btn) {
+  connFilter=f;
+  document.querySelectorAll('#sec-connections .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderConns();
+}
+
+function renderConns() {
+  const ss={sent:0,acc:0,msg:0,rep:0};
+  conns.forEach(c=>{ss.sent++;if(['Accepted','Messaged','Replied','Follow-up','Done'].includes(c.status))ss.acc++;if(['Messaged','Replied','Follow-up','Done'].includes(c.status))ss.msg++;if(c.status==='Replied')ss.rep++;});
+  ['sent','acc','msg','rep'].forEach(k=>{const el=document.getElementById('cs-'+k);if(el)el.textContent=ss[k];});
+  let list=connFilter==='All'?conns:conns.filter(c=>c.status===connFilter);
+  const wrap=document.getElementById('conn-list');
+  const empty=document.getElementById('conn-empty');
+  if(!list.length){wrap.innerHTML=''; empty.style.display='block'; return;}
+  empty.style.display='none';
+  const stages=['Request sent','Accepted','Messaged','Replied'];
+  wrap.innerHTML=list.map(c=>{
+    const fu=needsFollowUp(c);
+    const cls='conn-card anim-in'+(fu?(fu.type==='urgent'?' overdue':' due'):'');
+    const fuTag=fu?`<span class="reminder-pill ${fu.type==='urgent'?'rp-urgent':'rp-warn'}">${fu.type==='urgent'?'🚨':'⏰'} ${fu.type==='urgent'?'Urgent':'Due'}</span>`:'';
+    const link=c.url?`<a href="${c.url.startsWith('http')?c.url:'https://'+c.url}" target="_blank" style="font-size:11px;color:var(--accent);text-decoration:none;margin-left:6px">↗</a>`:'';
+    const d=daysAgo(c.msgTs||c.ts);
+    const subline=c.status==='Request sent'?`Sent ${daysAgo(c.ts)}d ago — waiting`:c.status==='Accepted'?'Just accepted — message them now!':c.status==='Messaged'?`Messaged ${d}d ago`:c.status==='Replied'?'Replied ✓ — keep the conversation going':'Needs follow-up';
+    const actionBtns=c.status==='Request sent'?`<button class="btn btn-teal btn-sm" onclick="updateConnStatus(${c.id},'Accepted')">✅ Accepted!</button>`:
+      c.status==='Accepted'?`<button class="btn btn-primary btn-sm" onclick="copyAndMark(${c.id},0)">📋 Copy intro & mark messaged</button>`:
+      (c.status==='Messaged'||c.status==='Follow-up')?`<button class="btn btn-amber btn-sm" onclick="copyAndMark(${c.id},1)">📋 Copy follow-up</button><button class="btn btn-teal btn-sm" onclick="updateConnStatus(${c.id},'Replied')">💬 Got reply!</button><button class="btn btn-ghost btn-sm" onclick="snoozeConn(${c.id})">😴 Snooze</button>`:
+      c.status==='Replied'?`<button class="btn btn-ghost btn-sm" onclick="updateConnStatus(${c.id},'Done')">✔ Mark done</button>`:'';
+    return `<div class="${cls}">
+      <div class="conn-header">
+        <div class="conn-avatar">${initials(c.name)}</div>
+        <div style="flex:1;min-width:0">
+          <div class="conn-name">${c.name}${link}</div>
+          <div class="conn-role-lbl">${c.role||'—'} · <span style="color:var(--accent);font-size:11px">${c.type}</span></div>
+        </div>
+        <span class="badge ${statusClass(c.status)}">${c.status}</span>
+        ${fuTag}
+        <button class="delete-btn" onclick="deleteConn(${c.id})">🗑️</button>
+      </div>
+      ${c.note?`<div class="conn-note-box">📌 ${c.note}</div>`:''}
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px">${subline}</div>
+      <div class="conn-actions">
+        ${actionBtns}
+        <div class="conn-status-btns" style="margin-left:auto">
+          ${stages.map(s=>`<button class="csb${c.status===s?' active':''}" onclick="updateConnStatus(${c.id},'${s}')">${s}</button>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== REMINDERS =====
+function addReminder() {
+  const who=document.getElementById('rem-who').value.trim();
+  if(!who){showToast('⚠️ Enter who to follow up with!');return;}
+  reminders.unshift({id:Date.now(),who,about:document.getElementById('rem-about').value.trim(),date:document.getElementById('rem-date').value,priority:document.getElementById('rem-priority').value,done:false,ts:Date.now()});
+  saveR(); renderRems(); updateBadges();
+  document.getElementById('rem-who').value=''; document.getElementById('rem-about').value='';
+  showToast('⏰ Reminder set!');
+}
+
+function toggleReminder(id) {
+  const r=reminders.find(x=>x.id===id); if(!r)return;
+  r.done=!r.done; saveR(); renderRems(); updateBadges();
+  if(r.done) showToast('✅ Follow-up completed!');
+}
+
+function deleteReminder(id) {
+  if(!confirm('Delete this reminder?'))return;
+  reminders=reminders.filter(x=>x.id!==id); saveR(); renderRems(); updateBadges(); showToast('🗑️ Removed');
+}
+
+function renderRems() {
+  const list=document.getElementById('rem-list');
+  const empty=document.getElementById('rem-empty');
+  const sorted=[...reminders].sort((a,b)=>a.done-b.done||(new Date(a.date)-new Date(b.date)));
+  if(!sorted.length){list.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  const now=new Date(); now.setHours(0,0,0,0);
+  list.innerHTML=sorted.map(r=>{
+    const dt=r.date?new Date(r.date+'T00:00'):null;
+    const overdue=dt&&dt<now&&!r.done;
+    const priorityIcon={high:'🔴',medium:'🟡',low:'🟢'}[r.priority]||'🟡';
+    const borderColor={high:'var(--coral)',medium:'var(--amber)',low:'var(--green)'}[r.priority]||'var(--amber)';
+    return `<div class="reminder-item priority-${r.priority}${r.done?' done-item':''}" style="border-left-color:${borderColor};opacity:${r.done?.5:1}">
+      <div class="rem-icon" style="background:${r.done?'var(--green-dim)':'var(--surface2)'}">${r.done?'✅':priorityIcon}</div>
+      <div class="rem-body">
+        <div class="rem-who" style="${r.done?'text-decoration:line-through':''}">${r.who} ${overdue?'<span class="overdue-tag">(OVERDUE!)</span>':''}</div>
+        <div class="rem-about">${r.about||''}</div>
+        ${r.date?`<div class="rem-date">📅 ${fmtDate(r.date)}</div>`:''}
+        <div class="rem-actions">
+          <button class="btn btn-sm ${r.done?'btn-ghost':'btn-teal'}" onclick="toggleReminder(${r.id})">${r.done?'↩ Undo':'☐ Mark done'}</button>
+          <button class="btn btn-sm btn-ghost" onclick="deleteReminder(${r.id})">🗑️</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== GOALS =====
+function renderGoals() {
+  const ws=weekStart();
+  const appsW=apps.filter(a=>new Date(a.ts)>=ws).length;
+  const connsW=conns.filter(c=>new Date(c.ts)>=ws).length;
+  const fuW=reminders.filter(r=>r.done&&new Date(r.ts)>=ws).length;
+  const intW=apps.filter(a=>a.status==='Interview'&&new Date(a.ts)>=ws).length;
+
+  document.getElementById('g-apps').value=goals.apps;
+  document.getElementById('g-conns').value=goals.conns;
+  document.getElementById('g-followups').value=goals.followups;
+  document.getElementById('g-interviews').value=goals.interviews;
+  document.getElementById('g-resume').value=goals.resume;
+
+  const we=new Date(ws); we.setDate(we.getDate()+6);
+  const wr=document.getElementById('week-range');
+  if(wr) wr.textContent=`${ws.toLocaleDateString('en-IN',{day:'numeric',month:'short'})} – ${we.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}`;
+
+  const items=[
+    {e:'📄',t:'Applications',cur:appsW,g:goals.apps,fill:'pf-accent'},
+    {e:'🤝',t:'Connections',cur:connsW,g:goals.conns,fill:'pf-green'},
+    {e:'💬',t:'Follow-ups done',cur:fuW,g:goals.followups,fill:'pf-blue'},
+    {e:'🎤',t:'Interviews',cur:intW,g:goals.interviews,fill:'pf-amber'},
+  ];
+  const el=document.getElementById('goals-progress');
+  if(el) el.innerHTML=items.map(it=>{
+    const pct=Math.min(100,Math.round((it.cur/it.g)*100));
+    const done=it.cur>=it.g;
+    return `<div class="goal-item">
+      <div class="goal-emoji">${it.e}</div>
+      <div class="goal-info">
+        <div class="goal-title">${it.t} ${done?'✅':''}</div>
+        <div class="goal-sub">${it.cur} of ${it.g}</div>
+        <div class="progress-bar"><div class="progress-fill ${it.fill}" style="width:${pct}%"></div></div>
+      </div>
+      <div class="goal-pct">${pct}%</div>
+    </div>`;
+  }).join('');
+}
+
+function renderActionPlan() {
+  const plan=[
+    {week:'Week 1',color:'var(--accent)',title:'Set up & activate',tasks:['Turn on Open to Work (recruiter only)','Set all 3 job roles on LinkedIn + Naukri alerts','Send 15 connection requests to recruiters & data pros','Optimise your LinkedIn headline & About section','Log existing applications here']},
+    {week:'Week 2',color:'var(--teal)',title:'Apply aggressively',tasks:['Apply to 25+ jobs across all platforms','Tailor your resume intro for each role type','Log every application to track response rate','Message connections who accepted within 24h','Use Naukri, Unstop, Internshala, Wellfound']},
+    {week:'Week 3',color:'var(--amber)',title:'Follow up & prep',tasks:['Follow up on week 1 apps (if no reply)','Follow up on connections who haven\'t replied','Prep: SQL, Python, stats, ML basics, case studies','Post 1 project update on LinkedIn for visibility','Ask 1–2 connections explicitly for a referral']},
+    {week:'Week 4',color:'var(--blue)',title:'Double down',tasks:['Apply to 25 more jobs, focus on what\'s working','Network with alumni — most likely to refer','Practice mock interviews for any scheduled ones','Review stats: response rate, conversion, source','Adjust strategy based on what\'s landing interviews']},
+  ];
+  const el=document.getElementById('action-plan');
+  if(!el)return;
+  el.innerHTML=plan.map(p=>`
+    <div class="plan-item">
+      <div class="plan-week" style="color:${p.color}">${p.week}</div>
+      <div class="plan-body">
+        <div class="plan-title">${p.title}</div>
+        ${p.tasks.map(t=>`<div class="plan-task"><span class="plan-arrow" style="color:${p.color}">›</span>${t}</div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+// ===== DASHBOARD =====
+function renderDashboard() {
+  const total=apps.length;
+  const interviews=apps.filter(a=>a.status==='Interview').length;
+  const offers=apps.filter(a=>a.status==='Offered').length;
+  const responded=apps.filter(a=>['Interview','Offered','Rejected'].includes(a.status)).length;
+  const rate=total?Math.round((responded/total)*100):0;
+  document.getElementById('ds-total').textContent=total;
+  document.getElementById('ds-interviews').textContent=interviews;
+  document.getElementById('ds-offers').textContent=offers;
+  document.getElementById('ds-rate').textContent=rate+'%';
+
+  const ws=weekStart();
+  const appsW=apps.filter(a=>new Date(a.ts)>=ws).length;
+
+  // Kanban
+  const stages=[{l:'Applied',items:apps.filter(a=>a.status==='Applied')},{l:'Interview 🎉',items:apps.filter(a=>a.status==='Interview')},{l:'Offer 🏆',items:apps.filter(a=>a.status==='Offered')}];
+  document.getElementById('dash-kanban').innerHTML=stages.map(s=>`
+    <div class="kanban-col">
+      <div class="kanban-col-head">${s.l} <span class="kanban-count">${s.items.length}</span></div>
+      ${s.items.length?s.items.slice(0,4).map(a=>`<div class="kanban-item"><div class="kanban-co">${a.company}</div><div class="kanban-role">${a.role}</div></div>`).join('')+(s.items.length>4?`<div style="font-size:11px;color:var(--muted);padding:4px 0">+${s.items.length-4} more</div>`:''):'<div style="font-size:12px;color:var(--muted2);padding:4px 0">None yet</div>'}
+    </div>`).join('');
+
+  // Week progress
+  const pct=Math.min(100,Math.round((appsW/goals.apps)*100));
+  document.getElementById('dash-week').innerHTML=`
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px"><span style="color:var(--muted)">Applications this week</span><span style="font-weight:700">${appsW} / ${goals.apps}</span></div>
+    <div class="progress-bar" style="margin-bottom:16px"><div class="progress-fill pf-accent" style="width:${pct}%"></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="goTo('applications',document.querySelectorAll('.nav-item')[1])">+ Log application</button>
+      <button class="btn btn-ghost btn-sm" onclick="goTo('connections',document.querySelectorAll('.nav-item')[2])">+ Add connection</button>
+      <button class="btn btn-ghost btn-sm" onclick="goTo('reminders',document.querySelectorAll('.nav-item')[3])">🔔 Reminders</button>
+    </div>`;
+}
+
+// ===== TEMPLATES =====
+function renderTemplates() {
+  document.getElementById('tmpl-list').innerHTML=TEMPLATES.map((t,i)=>`
+    <div class="tmpl-card">
+      <div class="tmpl-num">Template ${i+1} · ${t.tag}</div>
+      <div class="tmpl-title">${t.title}</div>
+      <div class="tmpl-body">${t.msg('[Name]')}</div>
+      <div class="tmpl-footer">
+        <button class="btn btn-primary btn-sm" onclick="copyTmpl(${i})">📋 Copy</button>
+      </div>
+    </div>`).join('');
+}
+function copyTmpl(i) {
+  navigator.clipboard.writeText(TEMPLATES[i].msg('[Name]')).catch(()=>{});
+  showToast('📋 Copied! Replace [Name] in LinkedIn');
+}
+
+// ===== BADGES =====
+function updateBadges() {
+  const remCount=conns.filter(c=>needsFollowUp(c)).length + reminders.filter(r=>!r.done).length;
+  const accCount=conns.filter(c=>c.status==='Accepted').length;
+  const rb=document.getElementById('nb-rem'); if(rb){rb.textContent=remCount;rb.style.display=remCount?'inline':'none';}
+  const cb=document.getElementById('nb-conn'); if(cb){cb.textContent=accCount;cb.style.display=accCount?'inline':'none';}
+}
+
+// ===== INIT =====
+function init() {
+  loadData();
+  document.getElementById('app-date').value=todayStr();
+  const future3=new Date(Date.now()+3*864e5).toISOString().slice(0,10);
+  document.getElementById('rem-date').value=future3;
+  document.getElementById('dash-date').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  updateStreak();
+  cycleQuote();
+  renderDashboard();
+  updateBadges();
+}
+init();
+</script>
+</body>
+</html>
